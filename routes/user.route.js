@@ -1,11 +1,10 @@
 import express from "express";
 import { registration, login, getAllUsers } from "../controllers/user.controller.js";
-import { userSchema,idParamSchema } from "../validations/user.validation.js";
-import validateBody from "../middlewares/validateBody.middleware.js";
+import { userSchema,idParamSchema,loginSchema} from "../validations/user.validation.js";
+import validate from "../middlewares/validate.middleware.js";
 const router = express.Router();
-
 router.get("/", getAllUsers);
-router.get("/:id", validateBody(idParamSchema, "params"), login);
-router.post("/", validateBody(userSchema), registration);
-
+router.get("/:id", validate(idParamSchema, "params"), login);
+router.post("/", validate(userSchema), registration);
+router.post("/login", validate(loginSchema), login);
 export default router;

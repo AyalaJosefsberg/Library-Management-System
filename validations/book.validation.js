@@ -18,3 +18,7 @@ export const bookUpdateSchema = bookSchema.fork(
 export const idParamSchema = Joi.object({
     id: Joi.string().length(24).hex().required()
 });
+export const borrowParamsSchema = Joi.object({
+    bookId: Joi.string().length(24).hex().required(),
+    userId: Joi.string().length(24).hex().required()
+});

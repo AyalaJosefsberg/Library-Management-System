@@ -69,6 +69,6 @@ export const borrowing = async (req, res, next) => {
     }
 };
 
-export const Returning = async (req, res, next) => {
+export const returning = async (req, res, next) => {
     res.status(200).json({ message: "Not implemented yet" });
 };
