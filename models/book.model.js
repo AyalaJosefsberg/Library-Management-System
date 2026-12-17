@@ -5,11 +5,12 @@ const bookSchema = new Schema({
     price: { type: Number, required: true },
     categories: [{ type: String, enum: CATEGORIES }],
     authorDetails: {
-        name: String,
-        phone: String,
-        email: String
+        name: { type: String, required: true },
+        phone: { type: String, required: true, match: /^0\d{1,2}-?\d{7}$/ },
+        email: { type: String, required: true },
     },
     borrowedBy: { type: Schema.Types.ObjectId, ref: "User", default: null },
+    image: { type: String }
 });
 
 export default model('Book', bookSchema);

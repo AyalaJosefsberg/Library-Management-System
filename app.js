@@ -9,9 +9,10 @@ import notFound from "./middlewares/errors.middleware/notFound.errors.middlware.
 import errorHandler from "./middlewares/errors.middleware/errorHandler.errors.middleware.js";
 import printDate from "./middlewares/printDate.middleware.js";
 import createBlockMiddleware from "./middlewares/createBlockMiddleware.js"; 
+
 connectDB();
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.use(morgan("dev"));
 app.use(cors());
@@ -25,8 +26,7 @@ app.use(createBlockMiddleware([
 
 app.use("/api/books", bookRouter);
 app.use("/api/users", userRouter);
-
-app.use(notFound);
+app.use("/api/public", express.static("public"));app.use(notFound);
 app.use(errorHandler);
 
 app.listen(port, () => console.log(`Server is running on port ${port}`));
